@@ -1,0 +1,28 @@
+:root {
+  --primary: #2563eb; --primary-soft: #eff6ff; --danger: #dc2626;
+  --danger-soft: #fef2f2; --border: #e5e7eb; --muted: #6b7280;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.5 system-ui, sans-serif; color: #111827; background: #f9fafb; }
+.hidden { display: none !important; }
+#auth-view { max-width: 380px; margin: 8vh auto; padding: 24px; background: #fff; border: 1px solid var(--border); border-radius: 10px; }
+#auth-view h1 { font-size: 18px; text-align: center; }
+#auth-view form { display: flex; flex-direction: column; gap: 10px; }
+input, textarea, button { font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; }
+button { cursor: pointer; background: var(--primary); color: #fff; border-color: var(--primary); }
+button.danger { background: var(--danger); border-color: var(--danger); }
+button.ghost { background: #fff; color: #111827; }
+.hint { color: var(--muted); font-size: 12px; }
+#auth-msg { margin-top: 10px; color: var(--danger); }
+header { display: flex; align-items: center; gap: 12px; padding: 12px 20px; background: #fff; border-bottom: 1px solid var(--border); }
+header h1 { font-size: 16px; margin: 0 auto 0 0; }
+nav { display: flex; gap: 8px; padding: 10px 20px; }
+section { padding: 0 20px 20px; }
+.toolbar { display: flex; gap: 8px; margin-bottom: 12px; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
+#drawer { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: flex; justify-content: flex-end; }
+#drawer form { width: 400px; height: 100%; overflow: auto; background: #fff; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+#form-error { color: var(--danger); }
+.reg-item, .user-item { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.image-missing { background: var(--danger-soft); color: var(--danger); padding: 4px 8px; font-size: 12px; }

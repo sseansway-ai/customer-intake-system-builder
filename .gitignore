@@ -1,0 +1,26 @@
+# 依赖
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# 运行时数据
+data/*.sqlite
+data/*.sqlite-*
+data/cloud-mail-startcmd.txt
+data/mail-tunnel.json
+uploads/*
+!uploads/.gitkeep
+
+# 测试与临时产物
+*.tmp
+*.log
+_tmp*
+_temp*
+.DS_Store
+Thumbs.db
+
+# 环境变量与凭据
+.env
+.env.local
+*.pem
+*.key

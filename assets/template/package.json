@@ -1,0 +1,23 @@
+{
+  "name": "customer-intake-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "客户信息管理系统最小可运行脚手架：本地优先 SQLite + Express + 注册审核 + 管理员权限",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@tencent-ai/workbuddy-cloud-sdk": "^0.1.4-dev.7a7e653.202612091055",
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.1",
+    "helmet": "^8.1.0",
+    "multer": "^2.0.2",
+    "exceljs": "^4.4.0",
+    "tesseract.js": "^6.0.1"
+  }
+}

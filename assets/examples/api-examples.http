@@ -1,0 +1,58 @@
+### 客户信息管理系统 —— 接口请求示例
+### 使用 VS Code REST Client 或 curl；先登录获取 Cookie。
+
+@baseUrl = http://127.0.0.1:3000
+
+### 健康检查（公开）
+GET {{baseUrl}}/api/health
+
+### 管理员登录（替换为当前有效密码）
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{"email": "admin@example.com", "password": "change-this-strong-password"}
+
+### 新用户注册（只创建待审核申请，不签发 Session）
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{"name": "张三", "email": "zhangsan@example.com", "password": "StrongPass#2026"}
+
+### 待审核账号登录（应返回 403 REGISTRATION_NOT_APPROVED）
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{"email": "zhangsan@example.com", "password": "StrongPass#2026"}
+
+### 审核队列（管理员）
+GET {{baseUrl}}/api/registrations
+
+### 审核通过（需带列表返回的 public_id 与 updated_at，做乐观并发）
+POST {{baseUrl}}/api/registrations/reg_1234567890_abcdef/approve
+Content-Type: application/json
+
+{"expectedStatus": "pending", "expectedUpdatedAt": "2026-12-21 06:00:00"}
+
+### 审核拒绝
+POST {{baseUrl}}/api/registrations/reg_1234567890_abcdef/reject
+Content-Type: application/json
+
+{"expectedStatus": "pending", "expectedUpdatedAt": "2026-12-21 06:00:00"}
+
+### 重发审核通知邮件
+POST {{baseUrl}}/api/registrations/reg_1234567890_abcdef/notify/retry
+
+### 客户模糊搜索（多词 AND）
+GET {{baseUrl}}/api/customers?q=上海%20科技
+
+### 新增客户
+POST {{baseUrl}}/api/customers
+Content-Type: application/json
+
+{"name": "王五", "company": "示例公司", "phone": "13800000000", "email": "wang@example.com", "follow_up_stage": "待处理"}
+
+### 删除用户（仅管理员；普通用户 403 PERMISSION_DENIED）
+DELETE {{baseUrl}}/api/users/2
+
+### 云端同步状态（管理员）
+GET {{baseUrl}}/api/sync/cloud/state

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>客户信息管理系统</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div id="auth-view">
+    <h1>客户信息管理系统</h1>
+    <form id="login-form">
+      <h2>登录</h2>
+      <input type="email" id="login-email" placeholder="邮箱" required>
+      <input type="password" id="login-password" placeholder="密码" required>
+      <button type="submit">登录</button>
+      <button type="button" id="show-register">新用户登记</button>
+    </form>
+    <form id="register-form" class="hidden">
+      <h2>新用户登记</h2>
+      <input type="text" id="reg-name" placeholder="姓名" required>
+      <input type="email" id="reg-email" placeholder="邮箱" required>
+      <input type="password" id="reg-password" placeholder="密码（至少 8 位）" minlength="8" required>
+      <button type="submit">提交申请</button>
+      <button type="button" id="show-login">返回登录</button>
+      <p class="hint">提交后需管理员审核通过才能登录。</p>
+    </form>
+    <div id="auth-msg"></div>
+  </div>
+
+  <div id="app-view" class="hidden">
+    <header>
+      <h1 id="app-title">客户信息管理系统</h1>
+      <span id="who"></span>
+      <button id="logout">退出</button>
+    </header>
+    <nav>
+      <button data-tab="customers" class="active">客户管理</button>
+      <button data-tab="users" id="tab-users">用户管理</button>
+    </nav>
+    <section id="panel-customers">
+      <div class="toolbar">
+        <input id="q" placeholder="搜索姓名/公司/邮箱/电话">
+        <button id="search">搜索</button>
+        <button id="new-customer">新增客户</button>
+      </div>
+      <table><thead><tr><th>姓名</th><th>公司</th><th>电话</th><th>邮箱</th><th>阶段</th><th>操作</th></tr></thead>
+        <tbody id="customer-rows"></tbody></table>
+    </section>
+    <section id="panel-users" class="hidden">
+      <h2>待审核注册申请</h2>
+      <div id="registration-list"></div>
+      <h2>用户列表</h2>
+      <div id="user-list"></div>
+    </section>
+  </div>
+
+  <div id="drawer" class="hidden">
+    <form id="customer-form">
+      <h2 id="drawer-title">客户信息</h2>
+      <input name="name" placeholder="姓名">
+      <input name="title" placeholder="职位">
+      <input name="company" placeholder="公司">
+      <input name="phone" placeholder="电话">
+      <input name="email" placeholder="邮箱" type="email">
+      <input name="website" placeholder="网址">
+      <input name="address" placeholder="地址">
+      <input name="follow_up_stage" placeholder="跟进阶段">
+      <textarea name="remark" placeholder="备注"></textarea>
+      <div id="form-error"></div>
+      <button type="submit">保存</button>
+      <button type="button" id="drawer-close">取消</button>
+    </form>
+  </div>
+  <script src="/js/app.js"></script>
+</body>
+</html>
